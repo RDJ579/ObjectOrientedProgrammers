@@ -66,3 +66,90 @@ Chess model, game-state handling, and automated testing.
 
 Member 2:
 Swing interface, mouse controls, menus, and GUI testing.
+
+
+
+## Phase 3 - Integrated GUI Chess
+
+Phase 3 builds on our earlier chess project.
+
+The existing Swing interface is now connected
+to chess movement rules through GameState
+and ChessRules.
+
+### Features
+
+- Java Swing graphical chessboard
+- Normal movement rules for all six pieces
+- Legal captures
+- Alternating turns
+- Check detection
+- Prevention of moves leaving the King in check
+- Checkmate detection and winner popup
+- Move history and captured pieces
+- Undo
+- New Game, Save Game and Load Game
+- Board appearance settings
+
+### Project Structure
+
+ChessApp.java:
+Starts the application.
+
+ChessWindow.java:
+Controls the GUI, input and game menus.
+
+ChessBoardPanel.java:
+Displays the 8x8 board.
+
+GameState.java:
+Stores the current board, turns and history.
+
+ChessRules.java:
+Validates movements, check and checkmate.
+
+ChessPiece.java:
+Stores a piece's type and color.
+
+MoveRecord.java:
+Records moves and captures.
+
+### Compilation
+
+Open PowerShell in the Project folder.
+
+Compile all Java source files:
+
+javac -encoding UTF-8 -d phase2/out (Get-ChildItem phase2/src -Recurse -File -Filter *.java).FullName
+
+Run automated tests:
+
+javac -encoding UTF-8 -cp phase2/out -d phase2/out phase2/tests/GameStateTest.java
+
+java -cp phase2/out GameStateTest
+
+Launch the game:
+
+java -cp phase2/out chessphase2.ChessApp
+
+### Checkmate Demonstration
+
+White: F2 to F3
+Black: E7 to E5
+White: G2 to G4
+Black: D8 to H4
+
+Result: Checkmate, Black wins.
+
+### Known Limitations
+
+Castling, pawn promotion,
+stalemate and other draw conditions are
+not implemented.
+
+Older Phase 2 save files may contain
+moves that the final game would reject.
+
+The project supports two local players
+on one computer. There is no online
+multiplayer or computer opponent.
